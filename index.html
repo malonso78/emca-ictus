@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153b63">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EMCA Ictus">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>EMCA ICTUS · Malonso Enfermero Apps</title>
+  <style>
+    :root{--navy:#153b63;--blue:#2878be;--pale:#eaf3fb;--bg:#f3f6fa;--ink:#172536;--muted:#607184;--line:#dce4ec;--red:#b42318;--green:#18794e}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:35px}
+    header{background:var(--navy);color:white;padding:calc(16px + env(safe-area-inset-top)) 18px 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #102b4730}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:13px;background:#ffffff1c;display:grid;place-items:center;font-size:25px}
+    h1{font-size:20px;margin:0;letter-spacing:.3px} header small{color:#d6e8fa;font-size:11px;letter-spacing:.7px}
+    .sub{font-size:12px;color:#d6e8fa;margin-top:3px}
+    main{max-width:760px;margin:auto;padding:14px}
+    .notice{background:#fff8e6;border:1px solid #f1d58a;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.4;margin:2px 0 14px}
+    .tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--navy);border-radius:999px;padding:10px 13px;font-weight:650;font-size:13px}
+    .tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
+    section.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:13px;box-shadow:0 2px 7px #18344b08}
+    h2{font-size:18px;margin:0 0 13px;color:var(--navy)} h3{font-size:15px;margin:18px 0 9px;color:#28445f}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    label.field{display:block;font-size:13px;color:#43566a;font-weight:650;margin-bottom:3px}
+    input,select,textarea{width:100%;border:1px solid #cbd6e1;border-radius:10px;padding:12px 11px;background:white;color:var(--ink);font:16px inherit;min-height:44px}
+    textarea{min-height:76px;resize:vertical} input:focus,select:focus,textarea:focus{outline:2px solid #8fc2ef;border-color:var(--blue)}
+    .field-wrap{min-width:0}.full{grid-column:1/-1}
+    .checklist{display:grid;gap:8px}.check{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.3}
+    .check input{width:21px;height:21px;min-height:21px;margin:0;accent-color:var(--blue);flex:0 0 auto}
+    .muted{color:var(--muted);font-size:12px;line-height:1.4}.score{background:var(--pale);border-radius:11px;padding:12px;margin-top:10px;font-weight:700;color:var(--navy)}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    button.primary,button.secondary,button.danger{border:0;border-radius:11px;padding:13px 15px;font-weight:700;font-size:14px;cursor:pointer}
+    button.primary{background:var(--navy);color:white}button.secondary{background:var(--pale);color:var(--navy)}button.danger{background:#fff0ef;color:var(--red)}
+    .hidden{display:none!important}.scale-item{border-top:1px solid var(--line);padding:12px 0}.scale-item:first-of-type{border-top:0}
+    .scale-item strong{display:block;margin-bottom:7px;font-size:14px}
+    .scale-item select{font-size:14px}
+    .output{white-space:pre-wrap;background:#f7f9fc;border:1px solid var(--line);padding:13px;border-radius:10px;font-size:13px;line-height:1.45;max-height:440px;overflow:auto}
+    .tag{font-size:11px;background:#e8f2fb;color:#205d91;padding:5px 8px;border-radius:20px;font-weight:700}
+    footer{text-align:center;color:#718096;font-size:11px;padding:8px 18px 24px}
+    @media(max-width:480px){.grid{grid-template-columns:1fr 1fr}main{padding:10px}.card{padding:14px!important}}
+    @media print{header,.tabs,.notice,.btns,footer{display:none!important}body{background:white}main{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}.output{max-height:none}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">🧠</div>
+    <div><h1>EMCA ICTUS</h1><small>MALONSO ENFERMERO APPS</small><div class="sub">Valoración prehospitalaria · Versión de pruebas</div></div>
+  </div>
+</header>
+<main>
+  <div class="notice"><b>Herramienta de apoyo y registro.</b> No sustituye la valoración clínica, la comunicación con coordinación, los protocolos PAUE vigentes ni la decisión médica. Confirmar siempre los criterios y escalas con el procedimiento local antes de su uso asistencial.</div>
+  <nav class="tabs" aria-label="Secciones">
+    <button class="active" data-tab="ident">1. Tiempos</button><button data-tab="clinica">2. Clínica</button><button data-tab="escalas">3. Escalas</button><button data-tab="antecedentes">4. Antecedentes</button><button data-tab="constantes">5. Constantes</button><button data-tab="informe">6. Transferencia</button>
+  </nav>
+
+  <section class="card tab" id="ident">
+    <h2>Identificación y cronología</h2>
+    <div class="grid">
+      <div class="field-wrap"><label class="field">Edad (años)</label><input id="edad" type="number" min="0" max="120" inputmode="numeric"></div>
+      <div class="field-wrap"><label class="field">Sexo</label><select id="sexo"><option value="">No especificado</option><option>Hombre</option><option>Mujer</option><option>Otro / no consta</option></select></div>
+      <div class="field-wrap"><label class="field">Fecha de asistencia</label><input id="fecha" type="date"></div>
+      <div class="field-wrap"><label class="field">Hora de llegada</label><input id="llegada" type="time"></div>
+      <div class="field-wrap"><label class="field">Inicio de síntomas</label><input id="inicio" type="time"></div>
+      <div class="field-wrap"><label class="field">Última vez visto bien (LKW)</label><input id="lkw" type="time"></div>
+      <div class="field-wrap"><label class="field">Inicio presenciado</label><select id="presenciado"><option value="">No consta</option><option>Sí</option><option>No</option></select></div>
+      <div class="field-wrap"><label class="field">Ictus del despertar</label><select id="despertar"><option value="">No consta</option><option>Sí</option><option>No</option></select></div>
+      <div class="field-wrap full"><label class="field">Evolución</label><select id="evolucion"><option value="">Seleccionar</option><option>Persistencia</option><option>Mejoría</option><option>Empeoramiento</option><option>Fluctuante</option><option>Resuelto</option></select></div>
+      <div class="field-wrap full"><label class="field">Fuente de la información / acompañante</label><input id="fuente" placeholder="Paciente, familiar, testigo..."></div>
+    </div>
+    <p class="muted">Registrar por separado inicio de síntomas y última vez que se encontraba en su situación basal. Si se desconoce, dejar constancia expresa en observaciones.</p>
+    <div class="field-wrap"><label class="field">Observaciones de cronología</label><textarea id="obsTiempo"></textarea></div>
+  </section>
+
+  <section class="card tab hidden" id="clinica">
+    <h2>Signos y síntomas neurológicos</h2>
+    <p class="muted">Marcar todos los hallazgos presentes. Indicar lateralidad cuando corresponda.</p>
+    <div class="checklist" id="symptoms">
+      <label class="check"><input type="checkbox" value="Asimetría facial">Asimetría facial</label>
+      <label class="check"><input type="checkbox" value="Pérdida de fuerza en brazo derecho">Pérdida de fuerza en brazo derecho</label>
+      <label class="check"><input type="checkbox" value="Pérdida de fuerza en brazo izquierdo">Pérdida de fuerza en brazo izquierdo</label>
+      <label class="check"><input type="checkbox" value="Pérdida de fuerza en pierna derecha">Pérdida de fuerza en pierna derecha</label>
+      <label class="check"><input type="checkbox" value="Pérdida de fuerza en pierna izquierda">Pérdida de fuerza en pierna izquierda</label>
+      <label class="check"><input type="checkbox" value="Disartria">Dificultad para articular (disartria)</label>
+      <label class="check"><input type="checkbox" value="Afasia / alteración de comprensión">Afasia / alteración de comprensión</label>
+      <label class="check"><input type="checkbox" value="Pérdida o alteración visual">Pérdida o alteración visual</label>
+      <label class="check"><input type="checkbox" value="Desviación de la mirada">Desviación de la mirada</label>
+      <label class="check"><input type="checkbox" value="Alteración de sensibilidad">Alteración de sensibilidad</label>
+      <label class="check"><input type="checkbox" value="Inestabilidad / alteración de marcha">Inestabilidad / alteración de marcha</label>
+      <label class="check"><input type="checkbox" value="Vértigo de nueva aparición">Vértigo de nueva aparición</label>
+      <label class="check"><input type="checkbox" value="Cefalea brusca e intensa">Cefalea brusca e intensa</label>
+      <label class="check"><input type="checkbox" value="Alteración del nivel de conciencia">Alteración del nivel de conciencia</label>
+      <label class="check"><input type="checkbox" value="Convulsiones">Convulsiones</label>
+      <label class="check"><input type="checkbox" value="Otros síntomas neurológicos">Otros síntomas neurológicos</label>
+    </div>
+    <div class="field-wrap" style="margin-top:12px"><label class="field">Descripción / lateralidad / otros hallazgos</label><textarea id="detalleClinica"></textarea></div>
+    <h3>Valoración inicial</h3>
+    <div class="checklist">
+      <label class="check"><input id="abcde" type="checkbox">ABCDE realizado</label>
+      <label class="check"><input id="glucemiaHecha" type="checkbox">Glucemia capilar realizada</label>
+      <label class="check"><input id="ecgHecho" type="checkbox">ECG de 12 derivaciones realizado</label>
+      <label class="check"><input id="monitor" type="checkbox">Monitorización cardíaca</label>
+      <label class="check"><input id="via" type="checkbox">Vía venosa periférica canalizada</label>
+    </div>
+  </section>
+
+  <section class="card tab hidden" id="escalas">
+    <h2>Escalas neurológicas</h2>
+    <div class="notice">Introducir la exploración observada. La puntuación calculada es un apoyo de registro; verificar cada criterio con la versión validada y el protocolo local. Una puntuación no confirma ni descarta por sí sola un ictus.</div>
+    <h3>Cincinnati (CPSS)</h3>
+    <div class="scale-item"><strong>Asimetría facial</strong><select id="cinFace"><option value="0">Normal / simétrica (0)</option><option value="1">Asimetría al mostrar los dientes o sonreír (1)</option><option value="">No valorable</option></select></div>
+    <div class="scale-item"><strong>Caída de un brazo</strong><select id="cinArm"><option value="0">Mantiene ambos brazos (0)</option><option value="1">Un brazo cae o no puede elevarlo (1)</option><option value="">No valorable</option></select></div>
+    <div class="scale-item"><strong>Lenguaje</strong><select id="cinSpeech"><option value="0">Normal (0)</option><option value="1">Palabras incorrectas, arrastradas o incapacidad para hablar (1)</option><option value="">No valorable</option></select></div>
+    <div class="score" id="cinScore">Cincinnati: pendiente</div>
+
+    <h3>RACE (0–9)</h3>
+    <p class="muted">Registrar el lado de la paresia y valorar afasia o agnosia según corresponda. Si no puede explorarse, seleccionar «No valorable».</p>
+    <div class="scale-item"><strong>Parálisis facial</strong><select id="raceFace"><option value="">No valorable</option><option value="0">No (0)</option><option value="1">Leve (1)</option><option value="2">Moderada-grave (2)</option></select></div>
+    <div class="scale-item"><strong>Fuerza del brazo (peor lado)</strong><select id="raceArm"><option value="">No valorable</option><option value="0">Normal (0)</option><option value="1">Leve / vence gravedad (1)</option><option value="2">Grave / no vence gravedad (2)</option></select></div>
+    <div class="scale-item"><strong>Fuerza de la pierna (peor lado)</strong><select id="raceLeg"><option value="">No valorable</option><option value="0">Normal (0)</option><option value="1">Leve / vence gravedad (1)</option><option value="2">Grave / no vence gravedad (2)</option></select></div>
+    <div class="scale-item"><strong>Desviación de cabeza y mirada</strong><select id="raceGaze"><option value="">No valorable</option><option value="0">No (0)</option><option value="1">Sí (1)</option></select></div>
+    <div class="scale-item"><strong>Función cortical: elegir según lado de paresia</strong><select id="raceCortical"><option value="">No valorable</option><option value="0">Sin alteración cortical (0)</option><option value="1">Alteración moderada (1)</option><option value="2">Alteración grave (2)</option></select></div>
+    <div class="field-wrap"><label class="field">Componente cortical explorado</label><select id="raceType"><option value="">No especificado</option><option>Afasia (habitualmente paresia derecha)</option><option>Extinción / agnosia (habitualmente paresia izquierda)</option><option>No aplicable / no valorable</option></select></div>
+    <div class="score" id="raceScore">RACE: pendiente</div>
+    <p class="muted">La escala RACE requiere técnica de exploración estandarizada. No interpretar automáticamente un umbral como diagnóstico ni como activación de código.</p>
+
+    <h3>Glasgow (GCS)</h3>
+    <div class="scale-item"><strong>Apertura ocular (E)</strong><select id="gE"><option value="">No valorable</option><option value="4">Espontánea (4)</option><option value="3">A la voz (3)</option><option value="2">Al dolor (2)</option><option value="1">Ninguna (1)</option></select></div>
+    <div class="scale-item"><strong>Respuesta verbal (V)</strong><select id="gV"><option value="">No valorable</option><option value="5">Orientada (5)</option><option value="4">Confusa (4)</option><option value="3">Palabras inapropiadas (3)</option><option value="2">Sonidos incomprensibles (2)</option><option value="1">Ninguna (1)</option><option value="NT">No evaluable / intubado</option></select></div>
+    <div class="scale-item"><strong>Respuesta motora (M)</strong><select id="gM"><option value="">No valorable</option><option value="6">Obedece órdenes (6)</option><option value="5">Localiza el dolor (5)</option><option value="4">Retirada al dolor (4)</option><option value="3">Flexión anormal (3)</option><option value="2">Extensión anormal (2)</option><option value="1">Ninguna (1)</option></select></div>
+    <div class="score" id="gScore">Glasgow: pendiente</div>
+
+    <h3>Rankin modificada basal (mRS)</h3>
+    <div class="field-wrap"><label class="field">Situación funcional previa al episodio</label><select id="rankin"><option value="">No valorada</option><option value="0">0 – Sin síntomas</option><option value="1">1 – Sin discapacidad significativa</option><option value="2">2 – Discapacidad leve; independiente</option><option value="3">3 – Necesita alguna ayuda; camina sin asistencia</option><option value="4">4 – No puede caminar ni atender sus necesidades sin ayuda</option><option value="5">5 – Dependencia grave</option><option value="6">6 – Fallecido</option></select></div>
+  </section>
+
+  <section class="card tab hidden" id="antecedentes">
+    <h2>Antecedentes y medicación</h2>
+    <div class="checklist">
+      <label class="check"><input type="checkbox" value="Hipertensión arterial" class="ante">Hipertensión arterial</label>
+      <label class="check"><input type="checkbox" value="Diabetes mellitus" class="ante">Diabetes mellitus</label>
+      <label class="check"><input type="checkbox" value="Fibrilación auricular" class="ante">Fibrilación auricular</label>
+      <label class="check"><input type="checkbox" value="Ictus previo" class="ante">Ictus previo</label>
+      <label class="check"><input type="checkbox" value="AIT previo" class="ante">AIT previo</label>
+      <label class="check"><input type="checkbox" value="Cardiopatía" class="ante">Cardiopatía</label>
+      <label class="check"><input type="checkbox" value="Otros antecedentes" class="ante">Otros antecedentes</label>
+    </div>
+    <h3>Tratamiento antitrombótico</h3>
+    <div class="checklist">
+      <label class="check"><input id="anticoag" type="checkbox">Anticoagulante</label>
+      <label class="check"><input id="antiag" type="checkbox">Antiagregante</label>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div class="field-wrap"><label class="field">Anticoagulante / antiagregante</label><input id="farmacos" placeholder="Nombre y dosis"></div>
+      <div class="field-wrap"><label class="field">Última dosis (fecha/hora)</label><input id="ultimaDosis" type="datetime-local"></div>
+      <div class="field-wrap"><label class="field">Alergias</label><input id="alergias" placeholder="No conocidas / especificar"></div>
+      <div class="field-wrap"><label class="field">Cirugía o traumatismo reciente</label><input id="cirugia" placeholder="Fecha y tipo"></div>
+      <div class="field-wrap full"><label class="field">Otros antecedentes / medicación / hemorragias recientes</label><textarea id="otrosAnte"></textarea></div>
+    </div>
+  </section>
+
+  <section class="card tab hidden" id="constantes">
+    <h2>Constantes y actuaciones</h2>
+    <div class="grid">
+      <div class="field-wrap"><label class="field">TA sistólica (mmHg)</label><input id="tas" type="number" inputmode="numeric"></div>
+      <div class="field-wrap"><label class="field">TA diastólica (mmHg)</label><input id="tad" type="number" inputmode="numeric"></div>
+      <div class="field-wrap"><label class="field">Frecuencia cardíaca (lpm)</label><input id="fc" type="number" inputmode="numeric"></div>
+      <div class="field-wrap"><label class="field">Frecuencia respiratoria (rpm)</label><input id="fr" type="number" inputmode="numeric"></div>
+      <div class="field-wrap"><label class="field">SpO₂ (%)</label><input id="spo2" type="number" min="0" max="100" inputmode="numeric"></div>
+      <div class="field-wrap"><label class="field">Temperatura (°C)</label><input id="temp" type="number" step="0.1" inputmode="decimal"></div>
+      <div class="field-wrap"><label class="field">Glucemia (mg/dl)</label><input id="glucemia" type="number" inputmode="numeric"></div>
+      <div class="field-wrap"><label class="field">Hora de constantes</label><input id="horaConst" type="time"></div>
+    </div>
+    <h3>Actuaciones y coordinación</h3>
+    <div class="checklist">
+      <label class="check"><input type="checkbox" value="Aviso/comunicación al centro coordinador" class="act">Aviso / comunicación al centro coordinador</label>
+      <label class="check"><input type="checkbox" value="Sospecha comunicada al médico" class="act">Sospecha comunicada al médico</label>
+      <label class="check"><input type="checkbox" value="Código Ictus valorado según protocolo" class="act">Código Ictus valorado según protocolo</label>
+      <label class="check"><input type="checkbox" value="Monitorización" class="act">Monitorización</label>
+      <label class="check"><input type="checkbox" value="Vía venosa" class="act">Vía venosa</label>
+      <label class="check"><input type="checkbox" value="Reevaluación neurológica" class="act">Reevaluación neurológica</label>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div class="field-wrap"><label class="field">Hora de comunicación al médico</label><input id="horaMedico" type="time"></div>
+      <div class="field-wrap"><label class="field">Destino / recurso</label><input id="destino"></div>
+      <div class="field-wrap full"><label class="field">Evolución, incidencias y otras actuaciones</label><textarea id="actuaciones"></textarea></div>
+    </div>
+  </section>
+
+  <section class="card tab hidden" id="informe">
+    <h2>Transferencia médica</h2>
+    <p class="muted">Genera un resumen con los datos cumplimentados. Revísalo y corrige cualquier dato antes de transmitirlo. No se envía automáticamente.</p>
+    <div class="btns"><button class="primary" id="generate">Generar resumen</button><button class="secondary" id="copy">Copiar texto</button></div>
+    <div id="report" class="output" style="margin-top:12px">Pulsa «Generar resumen» para crear la transferencia.</div>
+    <div class="btns"><button class="secondary" id="downloadTxt">Descargar TXT</button><button class="secondary" id="print">Imprimir / Guardar PDF</button></div>
+    <div class="notice" style="margin-top:14px">Privacidad: esta versión no transmite datos a servidores y no incorpora una base de datos de pacientes. Evita introducir identificadores personales en dispositivos o servicios no autorizados. Al cerrar o recargar, los datos del formulario pueden perderse.</div>
+  </section>
+
+  <div class="btns" style="justify-content:space-between;margin:12px 2px">
+    <button class="secondary" id="prev">← Anterior</button><button class="primary" id="next">Siguiente →</button>
+    <button class="danger" id="clear">Limpiar formulario</button>
+  </div>
+</main>
+<footer>EMCA ICTUS · MALONSO ENFERMERO APPS · Programa en pruebas</footer>
+<script>
+const tabIds=['ident','clinica','escalas','antecedentes','constantes','informe'];let current=0;
+function showTab(i){current=Math.max(0,Math.min(tabIds.length-1,i));document.querySelectorAll('.tab').forEach((el,n)=>el.classList.toggle('hidden',n!==current));document.querySelectorAll('.tabs button').forEach((b,n)=>b.classList.toggle('active',n===current));document.getElementById('prev').disabled=current===0;document.getElementById('next').classList.toggle('hidden',current===tabIds.length-1);if(current===5)generateReport();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tabs button').forEach((b,i)=>b.addEventListener('click',()=>showTab(i)));
+document.getElementById('prev').onclick=()=>showTab(current-1);document.getElementById('next').onclick=()=>showTab(current+1);
+const $=id=>document.getElementById(id);const val=id=>$(id).value.trim();const yes=id=>$(id).checked?'Sí':'No';
+function score(ids){let vals=ids.map(id=>val(id));if(vals.some(v=>v===''))return null;return vals.reduce((a,v)=>a+Number(v),0)}
+function updateScores(){
+ let c=score(['cinFace','cinArm','cinSpeech']);$('cinScore').textContent=c===null?'Cincinnati: incompleta / no valorable':`Cincinnati: ${c}/3 signos positivos`;
+ let r=score(['raceFace','raceArm','raceLeg','raceGaze','raceCortical']);$('raceScore').textContent=r===null?'RACE: incompleta / no valorable':`RACE: ${r}/9`;
+ let e=val('gE'),v=val('gV'),m=val('gM');$('gScore').textContent=(!e||!v||!m||v==='NT')?'Glasgow: incompleto / no calculable':`Glasgow: ${Number(e)+Number(v)+Number(m)}/15 (E${e}+V${v}+M${m})`;
+}
+['cinFace','cinArm','cinSpeech','raceFace','raceArm','raceLeg','raceGaze','raceCortical','gE','gV','gM'].forEach(id=>$(id).addEventListener('change',updateScores));
+function checked(selector){return [...document.querySelectorAll(selector+':checked')].map(x=>x.value)}
+function line(label,value){return `${label}: ${value||'No consta'}`}
+function generateReport(){
+ updateScores();
+ let c=$('cinScore').textContent,r=$('raceScore').textContent,g=$('gScore').textContent;
+ let antecedentes=checked('.ante').join(', ')||'No consta';
+ let sintomas=checked('#symptoms input').join(', ')||'No se han marcado síntomas';
+ let acts=checked('.act').join(', ')||'No consta';
+ let rank=val('rankin');let rankText=rank?$('rankin').selectedOptions[0].text:'No valorada';
+ let ta=(val('tas')||val('tad'))?`${val('tas')||'—'}/${val('tad')||'—'} mmHg`:'No consta';
+ let txt=[
+ 'EMCA ICTUS – RESUMEN DE TRANSFERENCIA',
+ '====================================',
+ line('Fecha',val('fecha')),line('Edad',val('edad')?val('edad')+' años':''),line('Sexo',val('sexo')),
+ '', 'CRONOLOGÍA',line('Hora llegada',val('llegada')),line('Inicio síntomas',val('inicio')),line('Última vez visto bien (LKW)',val('lkw')),line('Inicio presenciado',val('presenciado')),line('Ictus del despertar',val('despertar')),line('Evolución',val('evolucion')),line('Fuente información',val('fuente')),line('Observaciones cronología',val('obsTiempo')),
+ '', 'CLÍNICA NEUROLÓGICA',sintomas,line('Descripción',val('detalleClinica')),
+ '', 'ESCALAS',c,r,g,line('Rankin basal',rankText),
+ '', 'ANTECEDENTES Y MEDICACIÓN',antecedentes,line('Anticoagulante',yes('anticoag')),line('Antiagregante',yes('antiag')),line('Tratamiento',val('farmacos')),line('Última dosis',val('ultimaDosis')),line('Alergias',val('alergias')),line('Cirugía/traumatismo reciente',val('cirugia')),line('Otros antecedentes',val('otrosAnte')),
+ '', 'CONSTANTES',line('TA',ta),line('FC',val('fc')?val('fc')+' lpm':''),line('FR',val('fr')?val('fr')+' rpm':''),line('SpO₂',val('spo2')?val('spo2')+' %':''),line('Temperatura',val('temp')?val('temp')+' °C':''),line('Glucemia',val('glucemia')?val('glucemia')+' mg/dl':''),line('Hora constantes',val('horaConst')),
+ '', 'ACTUACIONES Y COORDINACIÓN',acts,line('Hora comunicación médico',val('horaMedico')),line('Destino/recurso',val('destino')),line('Evolución/incidencias',val('actuaciones')),
+ '', 'Resumen descriptivo de los datos registrados. Interpretar conforme a protocolo vigente y valoración médica.',
+ 'Programa en pruebas – MALONSO ENFERMERO APPS'
+ ].join('\n');
+ $('report').textContent=txt;return txt;
+}
+function generateReport(){updateScores();let c=$('cinScore').textContent,r=$('raceScore').textContent,g=$('gScore').textContent;let antecedentes=checked('.ante').join(', ')||'No consta';let sintomas=checked('#symptoms input').join(', ')||'No se han marcado síntomas';let acts=checked('.act').join(', ')||'No consta';let rank=val('rankin');let rankText=rank?$('rankin').selectedOptions[0].text:'No valorada';let ta=(val('tas')||val('tad'))?`${val('tas')||'—'}/${val('tad')||'—'} mmHg`:'No consta';let txt=['EMCA ICTUS – RESUMEN DE TRANSFERENCIA','====================================',line('Fecha',val('fecha')),line('Edad',val('edad')?val('edad')+' años':''),line('Sexo',val('sexo')),'','CRONOLOGÍA',line('Hora llegada',val('llegada')),line('Inicio síntomas',val('inicio')),line('Última vez visto bien (LKW)',val('lkw')),line('Inicio presenciado',val('presenciado')),line('Ictus del despertar',val('despertar')),line('Evolución',val('evolucion')),line('Fuente información',val('fuente')),line('Observaciones cronología',val('obsTiempo')),'','CLÍNICA NEUROLÓGICA',sintomas,line('Descripción',val('detalleClinica')),'','ESCALAS',c,r,g,line('Rankin basal',rankText),'','ANTECEDENTES Y MEDICACIÓN',antecedentes,line('Anticoagulante',yes('anticoag')),line('Antiagregante',yes('antiag')),line('Tratamiento',val('farmacos')),line('Última dosis',val('ultimaDosis')),line('Alergias',val('alergias')),line('Cirugía/traumatismo reciente',val('cirugia')),line('Otros antecedentes',val('otrosAnte')),'','CONSTANTES',line('TA',ta),line('FC',val('fc')?val('fc')+' lpm':''),line('FR',val('fr')?val('fr')+' rpm':''),line('SpO₂',val('spo2')?val('spo2')+' %':''),line('Temperatura',val('temp')?val('temp')+' °C':''),line('Glucemia',val('glucemia')?val('glucemia')+' mg/dl':''),line('Hora constantes',val('horaConst')),'','ACTUACIONES Y COORDINACIÓN',acts,line('Hora comunicación médico',val('horaMedico')),line('Destino/recurso',val('destino')),line('Evolución/incidencias',val('actuaciones')),'','Resumen descriptivo de los datos registrados. Interpretar conforme a protocolo vigente y valoración médica.','Programa en pruebas – MALONSO ENFERMERO APPS'].join('\n');$('report').textContent=txt;return txt;}
+$('generate').onclick=generateReport;$('copy').onclick=async()=>{let t=generateReport();try{await navigator.clipboard.writeText(t);$('copy').textContent='Copiado ✓';setTimeout(()=>$('copy').textContent='Copiar texto',1800)}catch(e){alert('No se pudo copiar automáticamente. Mantén pulsado el texto para copiarlo.')}};
+$('downloadTxt').onclick=()=>{let blob=new Blob([generateReport()],{type:'text/plain;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='transferencia-emca-ictus.txt';a.click();URL.revokeObjectURL(a.href)};
+$('print').onclick=()=>{generateReport();window.print()};
+$('clear').onclick=()=>{if(confirm('¿Borrar todos los datos del formulario?')){document.querySelectorAll('input').forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=''});document.querySelectorAll('textarea').forEach(x=>x.value='');document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);$('report').textContent='Pulsa «Generar resumen» para crear la transferencia.';updateScores();showTab(0)}};
+$('fecha').value=new Date().toISOString().slice(0,10);updateScores();showTab(0);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
